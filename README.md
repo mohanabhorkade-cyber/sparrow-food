@@ -1,6 +1,6 @@
-# Sparrow Food - Production Ready Business Website
+# Sparrow Food
 
-A full-stack Angular 19 (frontend) + Node.js/Express (backend) business website with production-grade security, monitoring, and deployment setup.
+An Angular 19 frontend and Node.js/Express backend, configured for Netlify and Render deployment.
 
 ## 🚀 Quick Start
 
@@ -50,55 +50,19 @@ A full-stack Angular 19 (frontend) + Node.js/Express (backend) business website 
    - Frontend: http://localhost:4200
    - Backend API: http://localhost:5000
 
-## 🏗️ Production Deployment
+## Production Deployment: Netlify + Render
 
-### Option 1: Docker Deployment (Recommended)
+The repository includes `netlify.toml` and `render.yaml` for this deployment:
 
-1. **Build and run with Docker Compose**
-   ```bash
-   # Set environment variables
-   cp backend/.env.example backend/.env
-   # Edit .env with production values
+1. Connect the repository to Netlify and deploy from the `main` branch. Netlify builds with `npm run build:prod` and publishes `dist/mahalaxmi-enterprises/browser`.
+2. Create a Render Blueprint from `render.yaml`. The backend service uses `backend/`, installs with `npm ci`, and checks `/health`.
+3. In the Render service settings, set `EMAIL_API_KEY` and `CONTACT_EMAIL`. Set `ALLOWED_ORIGINS` to the exact HTTPS URL(s) of the Netlify site and any production custom domain, separated by commas.
+4. Confirm the Render service URL is `https://sparrow-food-backend.onrender.com`. If Render assigned another URL, update `apiUrl` in `src/environments/environment.prod.ts` and redeploy Netlify.
+5. After both deployments finish, open the site, test navigation/refresh on nested pages, and submit each email form. Check the backend `/health` endpoint and Render logs.
 
-   # Build and start services
-   docker-compose up -d --build
-   ```
+The Render free plan may suspend an idle service, so the first API request after inactivity can be delayed. Upgrade the service if this is unacceptable for production traffic.
 
-2. **Access your application**
-   - Frontend: http://localhost:4200
-   - Backend: http://localhost:5000
-
-### Option 2: PM2 Process Manager
-
-1. **Install PM2 globally**
-   ```bash
-   npm install -g pm2
-   ```
-
-2. **Build the application**
-   ```bash
-   npm run build:prod
-   npm run build:ssr
-   ```
-
-3. **Start with PM2**
-   ```bash
-   pm2 start ecosystem.config.js
-   pm2 save
-   pm2 startup
-   ```
-
-### Option 3: Cloud Platforms
-
-#### Frontend (Static Hosting)
-- **Vercel**: Connect GitHub repo, auto-deploys on push
-- **Netlify**: Drag & drop dist folder or connect repo
-- **AWS S3 + CloudFront**: For scalable static hosting
-
-#### Backend (Server Hosting)
-- **Render**: Free tier, auto-deploys from Git
-- **DigitalOcean App Platform**: Managed Node.js hosting
-- **Heroku**: Traditional PaaS hosting
+The Netlify build is a client-rendered static Angular app; it does not run the Angular SSR server.
 
 ## 🔧 Configuration
 
@@ -111,12 +75,11 @@ NODE_ENV=production
 PORT=5000
 
 # Email Configuration
-EMAIL_USER=your-email@gmail.com
-EMAIL_PASSWORD=your-app-password
+EMAIL_API_KEY=your-resend-api-key
 CONTACT_EMAIL=contact@sparrowfood.com
 
 # Security
-ALLOWED_ORIGINS=https://yourdomain.com
+ALLOWED_ORIGINS=https://your-netlify-site.netlify.app,https://yourdomain.com
 LOG_LEVEL=info
 
 # Monitoring (Optional)
@@ -136,7 +99,7 @@ export const environment = {
 
 - ✅ Helmet.js security headers
 - ✅ CORS protection with allowed origins
-- ✅ Rate limiting (5 emails per 15 minutes per IP)
+- ✅ Rate limiting (10 email requests per 15 minutes per IP)
 - ✅ Input validation with Joi
 - ✅ XSS protection via input sanitization
 - ✅ HTTPS enforcement in production
@@ -150,34 +113,15 @@ export const environment = {
 - ✅ Health check endpoint (`/health`)
 - ✅ PM2 process monitoring
 
-## 🚀 CI/CD Pipeline
-
-### GitHub Actions Setup
-
-1. **Add repository secrets** in GitHub Settings:
-   - `VERCEL_TOKEN`
-   - `VERCEL_ORG_ID`
-   - `VERCEL_PROJECT_ID`
-   - `RENDER_DEPLOY_HOOK`
-
-2. **Push to main branch** - automatic deployment
-
-### Manual Deployment
+## CI
 
 ```bash
-# Build for production
+# Run tests and build
+npm test -- --watch=false --browsers=ChromeHeadless
 npm run build:prod
-npm run build:ssr
-
-# Optimize images
-npm run optimize-images
-
-# Deploy frontend to Vercel
-vercel --prod
-
-# Deploy backend to Render
-curl -X POST $RENDER_DEPLOY_HOOK
 ```
+
+GitHub Actions runs these checks. Configure Netlify and Render to deploy from their connected Git repository.
 
 ## 🧪 Testing
 
@@ -219,36 +163,20 @@ npm run build          # Development build
 npm test               # Run tests
 
 # Production
-npm run build:prod     # Production build
-npm run build:ssr      # SSR build
-npm run serve:ssr      # Serve SSR
+npm run build:prod     # Production static build
+npm run preview        # Build and preview locally
 
 # Utilities
 npm run optimize-images # Image optimization
 ```
 
-## 🚨 Production Checklist
+## Production Checklist
 
-### Security ✅
-- [ ] Environment variables configured
-- [ ] HTTPS enabled
-- [ ] CORS properly configured
-- [ ] Rate limiting active
-- [ ] Input validation working
-
-### Performance ✅
-- [ ] Gzip compression enabled
-- [ ] Critical CSS inlined
-- [ ] Images optimized
-- [ ] Bundle sizes within limits
-- [ ] Caching headers set
-
-### Deployment ✅
-- [ ] Docker containers working
-- [ ] PM2 processes running
-- [ ] CI/CD pipeline active
-- [ ] Health checks passing
-- [ ] Monitoring configured
+- [ ] Set `EMAIL_API_KEY`, `CONTACT_EMAIL`, and the exact `ALLOWED_ORIGINS` in Render.
+- [ ] Confirm the Render URL matches the production `apiUrl` in `src/environments/environment.prod.ts`.
+- [ ] Deploy the Netlify site and verify its assigned URL/custom domain.
+- [ ] Verify `/health`, nested-route refreshes, and all email forms on the live site.
+- [ ] Configure a Sentry DSN and monitoring alerts if required.
 
 ### Monitoring ✅
 - [ ] Error tracking (Sentry)

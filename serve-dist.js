@@ -3,7 +3,7 @@ const compression = require('compression');
 const path = require('path');
 
 const app = express();
-const distFolder = path.join(__dirname, 'dist', 'sparrow-food', 'browser');
+const distFolder = path.join(__dirname, 'dist', 'mahalaxmi-enterprises', 'browser');
 const port = process.env.PORT || 4000;
 
 app.use(compression({

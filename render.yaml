@@ -3,18 +3,20 @@ services:
     name: sparrow-food-backend
     runtime: node
     plan: free
-    buildCommand: cd backend && npm install
-    startCommand: cd backend && npm start
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
     envVars:
       - key: NODE_ENV
         value: production
-      - key: PORT
-        value: 5000
       - key: EMAIL_API_KEY
-        value: "${EMAIL_API_KEY}"
+        sync: false
       - key: CONTACT_EMAIL
-        value: "${CONTACT_EMAIL}"
+        sync: false
       - key: ALLOWED_ORIGINS
-        value: "https://sparrowfood.com,https://www.sparrowfood.com"
+        sync: false
       - key: LOG_LEVEL
         value: info
+      - key: NODE_VERSION
+        value: 20.20.2

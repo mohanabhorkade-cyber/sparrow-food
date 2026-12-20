@@ -214,8 +214,17 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const sendEmail = async (message: any, maxRetries = 2) => {
   for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
     try {
-      await resend.emails.send(message);
-      return;
+      const response = await resend.emails.send(message);
+      if (response.error) {
+        throw Object.assign(new Error(response.error.message), { code: response.error.name });
+      }
+
+      const emailId = response.data?.id;
+      if (!emailId) {
+        throw new Error('Resend did not return an email ID');
+      }
+
+      return emailId;
     } catch (error: any) {
       const statusCode = error?.response?.status || error?.response?.statusCode || error?.statusCode || error?.code || 0;
       const errorMessage = error?.message || 'Unknown Resend error';
@@ -234,6 +243,8 @@ const sendEmail = async (message: any, maxRetries = 2) => {
       await wait(500 * Math.pow(2, attempt));
     }
   }
+
+  throw new Error('Email sending failed after all retry attempts');
 };
 
 const errorHandler = (err: any, req: Request, res: Response, next: NextFunction) => {

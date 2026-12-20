@@ -43,6 +43,7 @@ const contactEmail = process.env.CONTACT_EMAIL;
 const resendApiKey = process.env.EMAIL_API_KEY;
 const emailSender = 'Sparrow Food <admin@sparrowfood.com>';
 
+
 console.log('API KEY exists:', !!process.env.EMAIL_API_KEY);
 console.log('CONTACT_EMAIL:', process.env.CONTACT_EMAIL);
 
@@ -179,8 +180,22 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const sendEmail = async (message, maxRetries = 2) => {
   for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
     try {
-      await resend.emails.send(message);
-      return;
+      const response = await resend.emails.send(message);
+      const providerError = response?.error || (response?.statusCode ? response : null);
+
+      if (providerError) {
+        const error = new Error(providerError.message || 'Resend rejected the email');
+        error.statusCode = providerError.statusCode || providerError.status;
+        error.code = providerError.name || providerError.type;
+        throw error;
+      }
+
+      const emailId = response?.id || response?.data?.id;
+      if (!emailId) {
+        throw new Error('Resend did not return an email ID');
+      }
+
+      return emailId;
     } catch (error) {
       const statusCode = error?.response?.status || error?.response?.statusCode || error?.statusCode || error?.code || 0;
       const errorMessage = error?.message || 'Unknown Resend error';
@@ -199,6 +214,8 @@ const sendEmail = async (message, maxRetries = 2) => {
       await wait(500 * Math.pow(2, attempt));
     }
   }
+
+  throw new Error('Email sending failed after all retry attempts');
 };
 
 const errorHandler = (err, req, res, next) => {

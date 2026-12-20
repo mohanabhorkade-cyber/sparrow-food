@@ -2,7 +2,7 @@ const express = require('express');
 const path = require('path');
 const app = express();
 
-const distPath = path.join(__dirname, 'dist/sparrow-food/browser');
+const distPath = path.join(__dirname, 'dist/mahalaxmi-enterprises/browser');
 app.use(express.static(distPath));
 
 // Sitemap for SEO
