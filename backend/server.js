@@ -630,7 +630,6 @@ const contactSchema = Joi.object({
 const inquirySchema = Joi.object({
   name: Joi.string().min(1).max(100).required(),
   email: Joi.string().email().required(),
-  // message: Joi.string().min(10).max(1000).required(),
   message: Joi.string().max(1000).allow('').optional(),
   productName: Joi.string().max(200).optional(),
   brand: Joi.string().max(100).optional(),
