@@ -1,0 +1,150 @@
+<section class="process" aria-roledescription="carousel" aria-label="How our ingredients are used">
+  <h2>From Ingredient to Finished Food</h2>
+  <div class="viewport" (touchstart)="touchStart($event)" (touchend)="touchEnd($event)">
+    <div class="track" [style.transform]="'translateX(-' + active() * 100 + '%)'">
+      <!-- 1. Seasoning -->
+      <article class="slide" style="background: #fff3e0" [class.active]="active() === 0" [attr.inert]="active() === 0 ? null : ''">
+        <div class="copy">
+          <span class="tag">Seasoning</span>
+          <h3>Seasoning your snacks</h3>
+          <p>Masala is sprinkled and tumbled over chips for an even, tasty coat.</p>
+          <ol class="steps"><li class="s1">Sprinkle</li><li class="s2">Tumble</li><li class="s3">Coated</li></ol>
+          <a class="cta" routerLink="/products" [queryParams]="{ group: 'Seasoning' }">View products →</a>
+        </div>
+        <svg viewBox="0 0 400 300" role="img" aria-label="Seasoning your snacks animation">
+          <path d="M70 190 Q200 300 330 190 Z" fill="#cfd8dc"/>
+          <ellipse cx="200" cy="190" rx="130" ry="18" fill="#b0bec5"/>
+          <g transform="translate(135 188)"><g class="toss" style="animation-delay:-0.00s">
+            <ellipse rx="24" ry="15" fill="#f6d365" stroke="#d9a93a" stroke-width="2"/>
+            <g class="coat" fill="#d9481c"><circle cx="-10" cy="-3" r="3"/><circle cx="4" cy="4" r="3"/><circle cx="11" cy="-5" r="2.5"/><circle cx="-3" cy="-7" r="2"/></g>
+          </g></g><g transform="translate(175 200)"><g class="toss" style="animation-delay:-0.13s">
+            <ellipse rx="24" ry="15" fill="#f6d365" stroke="#d9a93a" stroke-width="2"/>
+            <g class="coat" fill="#d9481c"><circle cx="-10" cy="-3" r="3"/><circle cx="4" cy="4" r="3"/><circle cx="11" cy="-5" r="2.5"/><circle cx="-3" cy="-7" r="2"/></g>
+          </g></g><g transform="translate(218 198)"><g class="toss" style="animation-delay:-0.26s">
+            <ellipse rx="24" ry="15" fill="#f6d365" stroke="#d9a93a" stroke-width="2"/>
+            <g class="coat" fill="#d9481c"><circle cx="-10" cy="-3" r="3"/><circle cx="4" cy="4" r="3"/><circle cx="11" cy="-5" r="2.5"/><circle cx="-3" cy="-7" r="2"/></g>
+          </g></g><g transform="translate(262 188)"><g class="toss" style="animation-delay:-0.39s">
+            <ellipse rx="24" ry="15" fill="#f6d365" stroke="#d9a93a" stroke-width="2"/>
+            <g class="coat" fill="#d9481c"><circle cx="-10" cy="-3" r="3"/><circle cx="4" cy="4" r="3"/><circle cx="11" cy="-5" r="2.5"/><circle cx="-3" cy="-7" r="2"/></g>
+          </g></g><g transform="translate(155 172)"><g class="toss" style="animation-delay:-0.52s">
+            <ellipse rx="24" ry="15" fill="#f6d365" stroke="#d9a93a" stroke-width="2"/>
+            <g class="coat" fill="#d9481c"><circle cx="-10" cy="-3" r="3"/><circle cx="4" cy="4" r="3"/><circle cx="11" cy="-5" r="2.5"/><circle cx="-3" cy="-7" r="2"/></g>
+          </g></g><g transform="translate(200 176)"><g class="toss" style="animation-delay:-0.65s">
+            <ellipse rx="24" ry="15" fill="#f6d365" stroke="#d9a93a" stroke-width="2"/>
+            <g class="coat" fill="#d9481c"><circle cx="-10" cy="-3" r="3"/><circle cx="4" cy="4" r="3"/><circle cx="11" cy="-5" r="2.5"/><circle cx="-3" cy="-7" r="2"/></g>
+          </g></g><g transform="translate(242 172)"><g class="toss" style="animation-delay:-0.78s">
+            <ellipse rx="24" ry="15" fill="#f6d365" stroke="#d9a93a" stroke-width="2"/>
+            <g class="coat" fill="#d9481c"><circle cx="-10" cy="-3" r="3"/><circle cx="4" cy="4" r="3"/><circle cx="11" cy="-5" r="2.5"/><circle cx="-3" cy="-7" r="2"/></g>
+          </g></g>
+          <g class="pour"><circle class="drop" cx="170" cy="85" r="3" fill="#d9481c" style="animation-delay:-0.0s"/><circle class="drop" cx="183" cy="85" r="3" fill="#d9481c" style="animation-delay:-0.1s"/><circle class="drop" cx="196" cy="85" r="3" fill="#d9481c" style="animation-delay:-0.2s"/><circle class="drop" cx="209" cy="85" r="3" fill="#d9481c" style="animation-delay:-0.3s"/><circle class="drop" cx="172" cy="85" r="3" fill="#d9481c" style="animation-delay:-0.4s"/><circle class="drop" cx="185" cy="85" r="3" fill="#d9481c" style="animation-delay:-0.5s"/><circle class="drop" cx="198" cy="85" r="3" fill="#d9481c" style="animation-delay:-0.6s"/><circle class="drop" cx="211" cy="85" r="3" fill="#d9481c" style="animation-delay:-0.7s"/><circle class="drop" cx="174" cy="85" r="3" fill="#d9481c" style="animation-delay:-0.8s"/><circle class="drop" cx="187" cy="85" r="3" fill="#d9481c" style="animation-delay:-0.9s"/><circle class="drop" cx="200" cy="85" r="3" fill="#d9481c" style="animation-delay:-1.0s"/><circle class="drop" cx="213" cy="85" r="3" fill="#d9481c" style="animation-delay:-1.1s"/></g>
+          <g class="tilt-left"><g transform="translate(222 25)">
+            <rect width="62" height="72" rx="10" fill="#0d8511"/><rect y="-12" width="62" height="16" rx="5" fill="#37474f"/>
+            <rect x="8" y="22" width="46" height="28" rx="4" fill="#fff"/><text x="31" y="40" class="lbl">MASALA</text>
+          </g></g>
+        </svg>
+      </article>
+      <!-- 2. Tea, Coffee &amp; Milk Premixes -->
+      <article class="slide" style="background: #fbe9e7" [class.active]="active() === 1" [attr.inert]="active() === 1 ? null : ''">
+        <div class="copy">
+          <span class="tag">Tea, Coffee &amp; Milk Premixes</span>
+          <h3>Instant chai in a cup</h3>
+          <p>Add premix, pour hot water, stir and serve.</p>
+          <ol class="steps"><li class="s1">Add premix</li><li class="s2">Pour &amp; stir</li><li class="s3">Serve hot</li></ol>
+          <a class="cta" routerLink="/products" [queryParams]="{ group: 'Tea,Coffee &amp; Milk Premixes' }">View products →</a>
+        </div>
+        <svg viewBox="0 0 400 300" role="img" aria-label="Instant chai in a cup animation">
+          <ellipse cx="200" cy="262" rx="110" ry="12" fill="#cfd8dc"/>
+          <path d="M140 140 H260 L248 255 Q246 262 238 262 H162 Q154 262 152 255 Z" fill="#fff" stroke="#90a4ae" stroke-width="4"/>
+          <path d="M260 162 Q305 165 290 205 Q280 225 252 222" fill="none" stroke="#90a4ae" stroke-width="9"/>
+          <path class="fill" d="M146 158 H254 L244 252 Q243 256 236 256 H164 Q157 256 156 252 Z" fill="#b9814a"/>
+          <g class="pour"><circle class="drop" cx="161" cy="75" r="3.5" fill="#8d5a2b" style="animation-delay:-0.0s"/><circle class="drop" cx="174" cy="75" r="3.5" fill="#8d5a2b" style="animation-delay:-0.1s"/><circle class="drop" cx="187" cy="75" r="3.5" fill="#8d5a2b" style="animation-delay:-0.2s"/><circle class="drop" cx="166" cy="75" r="3.5" fill="#8d5a2b" style="animation-delay:-0.3s"/><circle class="drop" cx="179" cy="75" r="3.5" fill="#8d5a2b" style="animation-delay:-0.4s"/><circle class="drop" cx="192" cy="75" r="3.5" fill="#8d5a2b" style="animation-delay:-0.5s"/><circle class="drop" cx="171" cy="75" r="3.5" fill="#8d5a2b" style="animation-delay:-0.6s"/><circle class="drop" cx="184" cy="75" r="3.5" fill="#8d5a2b" style="animation-delay:-0.7s"/><circle class="drop" cx="163" cy="75" r="3.5" fill="#8d5a2b" style="animation-delay:-0.8s"/></g>
+          <g class="tilt-right"><g transform="translate(125 20)"><path d="M0 0 H55 L60 65 H-5 Z" fill="#c62828"/><text x="27" y="38" class="lbl light">CHAI</text></g></g>
+          <g class="water"><path d="M262 62 Q225 70 222 160" fill="none" stroke="#81d4fa" stroke-width="7" stroke-linecap="round" class="flow"/>
+            <path d="M262 35 H325 L318 95 H272 Z" fill="#607d8b"/><path d="M272 55 L255 62 L272 70Z" fill="#607d8b"/></g>
+          <g class="stir"><path d="M215 100 L195 225" stroke="#78909c" stroke-width="7" stroke-linecap="round"/></g>
+          <g class="ready" fill="none" stroke="#b0bec5" stroke-width="5" stroke-linecap="round">
+            <path class="steam" d="M175 128 q-12 -18 0 -34 t0 -34"/><path class="steam" d="M205 128 q-12 -18 0 -34 t0 -34" style="animation-delay:-.7s"/></g>
+        </svg>
+      </article>
+      <!-- 3. Bakery Ingredients -->
+      <article class="slide" style="background: #fffde7" [class.active]="active() === 2" [attr.inert]="active() === 2 ? null : ''">
+        <div class="copy">
+          <span class="tag">Bakery Ingredients</span>
+          <h3>Mixing better dough</h3>
+          <p>Leavening agents and emulsifiers blend into soft, well-risen bakes.</p>
+          <ol class="steps"><li class="s1">Add</li><li class="s2">Whisk</li><li class="s3">Bake</li></ol>
+          <a class="cta" routerLink="/products" [queryParams]="{ group: 'Bakery Ingredients/Additives' }">View products →</a>
+        </div>
+        <svg viewBox="0 0 400 300" role="img" aria-label="Mixing better dough animation">
+          <g class="pour"><circle class="drop" cx="150" cy="70" r="4" fill="#e8c48a" style="animation-delay:-0.0s"/><circle class="drop" cx="163" cy="70" r="4" fill="#e8c48a" style="animation-delay:-0.1s"/><circle class="drop" cx="176" cy="70" r="4" fill="#e8c48a" style="animation-delay:-0.2s"/><circle class="drop" cx="159" cy="70" r="4" fill="#e8c48a" style="animation-delay:-0.3s"/><circle class="drop" cx="172" cy="70" r="4" fill="#e8c48a" style="animation-delay:-0.4s"/><circle class="drop" cx="155" cy="70" r="4" fill="#e8c48a" style="animation-delay:-0.5s"/><circle class="drop" cx="168" cy="70" r="4" fill="#e8c48a" style="animation-delay:-0.6s"/><circle class="drop" cx="151" cy="70" r="4" fill="#e8c48a" style="animation-delay:-0.7s"/><circle class="drop" cx="164" cy="70" r="4" fill="#e8c48a" style="animation-delay:-0.8s"/><circle class="drop" cx="177" cy="70" r="4" fill="#e8c48a" style="animation-delay:-0.9s"/><circle class="drop" cx="222" cy="70" r="4" fill="#fff3c4" style="animation-delay:-0.0s"/><circle class="drop" cx="235" cy="70" r="4" fill="#fff3c4" style="animation-delay:-0.1s"/><circle class="drop" cx="222" cy="70" r="4" fill="#fff3c4" style="animation-delay:-0.2s"/><circle class="drop" cx="235" cy="70" r="4" fill="#fff3c4" style="animation-delay:-0.3s"/><circle class="drop" cx="222" cy="70" r="4" fill="#fff3c4" style="animation-delay:-0.4s"/><circle class="drop" cx="235" cy="70" r="4" fill="#fff3c4" style="animation-delay:-0.5s"/><circle class="drop" cx="222" cy="70" r="4" fill="#fff3c4" style="animation-delay:-0.6s"/><circle class="drop" cx="235" cy="70" r="4" fill="#fff3c4" style="animation-delay:-0.7s"/></g>
+          <g transform="translate(120 20)"><g class="tilt-right"><rect width="46" height="55" rx="8" fill="#8d6e63"/><text x="23" y="32" class="lbl light">YEAST</text></g></g>
+          <g transform="translate(236 20)"><g class="tilt-left"><rect width="46" height="55" rx="8" fill="#0d8511"/><text x="23" y="32" class="lbl light">E471</text></g></g>
+          <g class="dough"><ellipse cx="200" cy="180" rx="88" ry="38" fill="#f1d9a7"/></g>
+          <g class="whisk" fill="none" stroke="#546e7a" stroke-width="4">
+            <path d="M200 60 V135" stroke-width="9" stroke-linecap="round"/>
+            <path d="M200 135 C160 160 172 205 200 205 C228 205 240 160 200 135 M200 135 C182 165 186 205 200 205 C214 205 218 165 200 135"/></g>
+          <path d="M95 175 H305 Q295 265 200 265 Q105 265 95 175Z" fill="#4db6ac"/>
+          <g class="ready"><g transform="translate(268 225)"><path d="M0 40 V14 Q-8 -14 45 -14 Q98 -14 90 14 V40 Z" fill="#c9822f" stroke="#8d5318" stroke-width="3"/>
+            <path d="M22 -5 l12 18 M44 -8 l12 18 M66 -5 l12 18" stroke="#f3cf8f" stroke-width="4"/></g></g>
+        </svg>
+      </article>
+      <!-- 4. Beverage Premixes -->
+      <article class="slide" style="background: #e3f2fd" [class.active]="active() === 3" [attr.inert]="active() === 3 ? null : ''">
+        <div class="copy">
+          <span class="tag">Beverage Premixes</span>
+          <h3>A refreshing drink in seconds</h3>
+          <p>Scoop the powder, add chilled water and ice, and enjoy.</p>
+          <ol class="steps"><li class="s1">Scoop</li><li class="s2">Add water</li><li class="s3">Chill</li></ol>
+          <a class="cta" routerLink="/products" [queryParams]="{ group: 'Instant Drink Beverage Premixes' }">View products →</a>
+        </div>
+        <svg viewBox="0 0 400 300" role="img" aria-label="A refreshing drink in seconds animation">
+          <ellipse cx="200" cy="268" rx="90" ry="10" fill="#cfd8dc"/>
+          <path class="fill" d="M152 100 H248 L237 256 H163 Z" fill="#ffb300"/>
+          <g transform="translate(162 125) rotate(12)"><rect class="ice" width="34" height="34" rx="7" fill="#e1f5fe" stroke="#81d4fa" stroke-width="3" style="animation-delay:0s"/></g><g transform="translate(205 145) rotate(12)"><rect class="ice" width="34" height="34" rx="7" fill="#e1f5fe" stroke="#81d4fa" stroke-width="3" style="animation-delay:0.25s"/></g><g transform="translate(178 180) rotate(12)"><rect class="ice" width="34" height="34" rx="7" fill="#e1f5fe" stroke="#81d4fa" stroke-width="3" style="animation-delay:0.5s"/></g>
+          <path d="M145 80 H255 L240 262 H160 Z" fill="#e1f5fe" fill-opacity=".2" stroke="#78909c" stroke-width="4"/>
+          <g class="pour"><circle class="drop" cx="169" cy="60" r="4" fill="#fb8c00" style="animation-delay:-0.0s"/><circle class="drop" cx="182" cy="60" r="4" fill="#fb8c00" style="animation-delay:-0.1s"/><circle class="drop" cx="195" cy="60" r="4" fill="#fb8c00" style="animation-delay:-0.2s"/><circle class="drop" cx="176" cy="60" r="4" fill="#fb8c00" style="animation-delay:-0.3s"/><circle class="drop" cx="189" cy="60" r="4" fill="#fb8c00" style="animation-delay:-0.4s"/><circle class="drop" cx="170" cy="60" r="4" fill="#fb8c00" style="animation-delay:-0.5s"/><circle class="drop" cx="183" cy="60" r="4" fill="#fb8c00" style="animation-delay:-0.6s"/><circle class="drop" cx="196" cy="60" r="4" fill="#fb8c00" style="animation-delay:-0.7s"/><circle class="drop" cx="177" cy="60" r="4" fill="#fb8c00" style="animation-delay:-0.8s"/><circle class="drop" cx="190" cy="60" r="4" fill="#fb8c00" style="animation-delay:-0.9s"/></g>
+          <g class="tilt-right"><g transform="translate(115 30)"><path d="M0 0 H48 Q48 34 24 34 Q0 34 0 0Z" fill="#37474f"/><path d="M2 8 L-40 -4" stroke="#37474f" stroke-width="8" stroke-linecap="round"/></g></g>
+          <g class="water"><path d="M222 20 V170" stroke="#81d4fa" stroke-width="9" class="flow"/></g>
+          <g class="ready" fill="#fff"><circle class="bubble" cx="168" cy="245" r="3" style="animation-delay:-0.00s"/><circle class="bubble" cx="197" cy="245" r="4" style="animation-delay:-0.23s"/><circle class="bubble" cx="226" cy="245" r="5" style="animation-delay:-0.46s"/><circle class="bubble" cx="189" cy="245" r="3" style="animation-delay:-0.69s"/><circle class="bubble" cx="218" cy="245" r="4" style="animation-delay:-0.92s"/><circle class="bubble" cx="181" cy="245" r="5" style="animation-delay:-1.15s"/><circle class="bubble" cx="210" cy="245" r="3" style="animation-delay:-1.38s"/><circle class="bubble" cx="173" cy="245" r="4" style="animation-delay:-1.61s"/>
+            <g transform="translate(252 82)"><circle r="27" fill="#fdd835" stroke="#f9a825" stroke-width="5"/><path d="M-20 0H20M0 -20V20M-14 -14L14 14M14 -14L-14 14" stroke="#fff" stroke-width="2.5"/></g></g>
+        </svg>
+      </article>
+      <!-- 5. Flavours -->
+      <article class="slide" style="background: #f3e5f5" [class.active]="active() === 4" [attr.inert]="active() === 4 ? null : ''">
+        <div class="copy">
+          <span class="tag">Flavours</span>
+          <h3>Flavour, drop by drop</h3>
+          <p>Liquid flavour systems for food, beverage, bakery and dairy.</p>
+          <ol class="steps"><li class="s1">Dose</li><li class="s2">Blend</li><li class="s3">Taste</li></ol>
+          <a class="cta" routerLink="/products" [queryParams]="{ group: 'Flavours (Liquid &amp; Spray Dried Powder)' }">View products →</a>
+        </div>
+        <svg viewBox="0 0 400 300" role="img" aria-label="Flavour, drop by drop animation">
+          <g transform="translate(45 0)">
+            <path class="fill" style="animation-delay:0s" d="M4 165 H76 V245 Q76 252 68 252 H12 Q4 252 4 245Z" fill="#ffa000"/>
+            <path d="M0 140 V246 Q0 256 12 256 H68 Q80 256 80 246 V140" fill="none" stroke="#78909c" stroke-width="4"/>
+            <g class="pour"><circle class="drop" cx="40" cy="88" r="7" fill="#ffa000" style="animation-delay:0s"/></g>
+            <g class="tilt-none"><rect x="33" y="35" width="14" height="42" rx="6" fill="#eceff1" stroke="#78909c" stroke-width="2"/><rect x="29" y="18" width="22" height="22" rx="10" fill="#ffa000"/></g>
+            <text x="40" y="280" class="lbl">MANGO</text></g><g transform="translate(160 0)">
+            <path class="fill" style="animation-delay:-0.3s" d="M4 165 H76 V245 Q76 252 68 252 H12 Q4 252 4 245Z" fill="#e53935"/>
+            <path d="M0 140 V246 Q0 256 12 256 H68 Q80 256 80 246 V140" fill="none" stroke="#78909c" stroke-width="4"/>
+            <g class="pour"><circle class="drop" cx="40" cy="88" r="7" fill="#e53935" style="animation-delay:-0.3s"/></g>
+            <g class="tilt-none"><rect x="33" y="35" width="14" height="42" rx="6" fill="#eceff1" stroke="#78909c" stroke-width="2"/><rect x="29" y="18" width="22" height="22" rx="10" fill="#e53935"/></g>
+            <text x="40" y="280" class="lbl">STRAWBERRY</text></g><g transform="translate(275 0)">
+            <path class="fill" style="animation-delay:-0.6s" d="M4 165 H76 V245 Q76 252 68 252 H12 Q4 252 4 245Z" fill="#43a047"/>
+            <path d="M0 140 V246 Q0 256 12 256 H68 Q80 256 80 246 V140" fill="none" stroke="#78909c" stroke-width="4"/>
+            <g class="pour"><circle class="drop" cx="40" cy="88" r="7" fill="#43a047" style="animation-delay:-0.6s"/></g>
+            <g class="tilt-none"><rect x="33" y="35" width="14" height="42" rx="6" fill="#eceff1" stroke="#78909c" stroke-width="2"/><rect x="29" y="18" width="22" height="22" rx="10" fill="#43a047"/></g>
+            <text x="40" y="280" class="lbl">MINT</text></g>
+          <g class="ready" fill="#f9a825"><path d="M150 100 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6Z"/><path d="M265 75 l5 11 11 5 -11 5 -5 11 -5 -11 -11 -5 11 -5Z"/></g>
+        </svg>
+      </article>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button type="button" (click)="go(active() - 1)" aria-label="Previous slide">‹</button>
+    <button type="button" class="dot" *ngFor="let n of slides; let i = index" [class.on]="active() === i" (click)="go(i)" [attr.aria-label]="'Slide ' + (i + 1)"></button>
+    <button type="button" (click)="go(active() + 1)" aria-label="Next slide">›</button>
+    <button type="button" (click)="togglePlay()" [attr.aria-label]="playing() ? 'Pause slideshow' : 'Play slideshow'">{{ playing() ? '❚❚' : '▶' }}</button>
+  </div>
+</section>

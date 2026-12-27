@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { NgFor, NgOptimizedImage } from '@angular/common';
 import { SeoService } from '../../services/seo.service';
 import { ImagePreloadService } from '../../services/image-preload.service';
+import { ProcessSliderComponent } from '../../process-slider/process-slider.component';
 
 interface ProductCategory {
   title: string;
@@ -15,7 +16,7 @@ interface ProductCategory {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink, NgFor, NgOptimizedImage],
+  imports: [RouterLink, NgFor, NgOptimizedImage,ProcessSliderComponent],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush
