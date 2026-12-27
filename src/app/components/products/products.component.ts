@@ -2,12 +2,13 @@ import { Component, OnInit, OnDestroy, ChangeDetectionStrategy, ChangeDetectorRe
 import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { FormBuilder, FormGroup, FormsModule, Validators } from '@angular/forms';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute,Router } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
 import { EmailService } from '../../services/email.service';
 import { DataService } from '../../services/data.service';
 import { SeoService } from '../../services/seo.service';
 import { ImagePreloadService } from '../../services/image-preload.service';
+
 
 interface Product {
   name: string;
@@ -1490,7 +1491,8 @@ export class ProductsComponent implements OnInit, OnDestroy {
     private seoService: SeoService,
     private cdr: ChangeDetectorRef,
     private fb: FormBuilder,
-    private imagePreloadService: ImagePreloadService
+    private imagePreloadService: ImagePreloadService,
+    private router: Router
   ) {
 
   }
@@ -1521,6 +1523,7 @@ export class ProductsComponent implements OnInit, OnDestroy {
           ]
         });
       }
+      this.cdr.markForCheck();
     });
 
     this.loadData();
@@ -1528,7 +1531,7 @@ export class ProductsComponent implements OnInit, OnDestroy {
 
   private updateSeoForProducts(group: string, subItem?: string): void {
     const groupTitles: { [key: string]: string } = {
-      'Seasoning': 'Seasonings - Sparrow Food | Premium Food Seasonings',
+      'Seasoning': 'Seasoning Powders for Snacks, Chips & Noodles | Sparrow Food',
       'Dried Fruit & Vegetable Flakes': 'Dried Fruit & Vegetable Flakes - Sparrow Food',
       'Fruit & Vegetable Powders': 'Fruit & Vegetable Powders - Sparrow Food',
       'Tea,Coffee & Milk Premixes': 'Tea, Coffee & Milk Premixes - Sparrow Food',
@@ -1546,7 +1549,7 @@ export class ProductsComponent implements OnInit, OnDestroy {
     };
 
     const groupDescriptions: { [key: string]: string } = {
-      'Seasoning': 'Premium seasoning blends for extruded snacks, namkeen, potato chips, noodles, and pasta. High-quality flavor solutions for food manufacturers.',
+      'Seasoning': 'Seasoning powders for extruded snacks, namkeen, potato chips, noodles, soups and biryani. Sparrow Food supplies food manufacturers.',
       'Dried Fruit & Vegetable Flakes': 'Natural dried fruit and vegetable flakes for food manufacturing. Premium quality ingredients for various food applications.',
       'Fruit & Vegetable Powders': 'Pure and natural fruit and vegetable powders. Perfect for food manufacturers seeking high-quality powdered ingredients.',
       'Tea,Coffee & Milk Premixes': 'Instant premixes for tea, coffee, and milk beverages. Convenient solutions for beverage manufacturers.',
@@ -1574,8 +1577,10 @@ export class ProductsComponent implements OnInit, OnDestroy {
     ];
 
     if (subItem) {
+      // title = `${subItem} - ${group} | Sparrow Food`;
+      // description = `Premium ${subItem} seasoning for ${group}. High-quality food ingredients from Sparrow Food.`;
       title = `${subItem} - ${group} | Sparrow Food`;
-      description = `Premium ${subItem} seasoning for ${group}. High-quality food ingredients from Sparrow Food.`;
+      description = `${subItem}: explore this ${group} range from Sparrow Food, made for food manufacturers.`;
       canonicalUrl += `&subItem=${encodeURIComponent(subItem)}`;
       breadcrumb.push({ name: subItem, url: canonicalUrl });
     }
@@ -1872,6 +1877,21 @@ export class ProductsComponent implements OnInit, OnDestroy {
 
   scrollToProductDetails() {
     this.scrollToElementById('product-detail-view');
+  }
+    openGroup(group: string) {
+    this.router.navigate(['/products'], { queryParams: { group } });
+  }
+
+  openSubItem(subItem: string) {
+    if (!this.selectedGroup) {
+      this.selectSubItem(subItem);
+      return;
+    }
+    this.router.navigate(['/products'], { queryParams: { group: this.selectedGroup, subItem } });
+  }
+
+  openMenu() {
+    this.router.navigate(['/products']);
   }
 
   goHome() {

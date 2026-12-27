@@ -23,8 +23,9 @@
         <div
           class="category-card"
           *ngFor="let group of productGroups; trackBy: trackByGroup; index as i"
-          (click)="selectProductGroup(group)"
+          (click)="openGroup(group)"
         >
+        <!-- (click)="selectProductGroup(group)" -->
           <!-- <div class="category-card-number">{{ ('0' + (i + 1)).slice(-2) }}</div> -->
           <div class="category-card-body">
             <h3>{{ group }}</h3>
@@ -44,8 +45,10 @@
   <div *ngIf="!showMenu" class="detail-view">
 
     <!-- Back Nav -->
+     
     <div class="back-nav container">
-      <button (click)="goHome()" class="btn-back">
+      
+      <button (click)="openMenu()" class="btn-back">
         <span class="btn-back-arrow">←</span>
         <span>All Categories</span>
       </button>
@@ -65,11 +68,12 @@
           *ngIf="(selectedCategory || selectedGroup) && currentSubItems.length && !(selectedGroup && !selectedCategory && currentSubItems.length === 1)"
           class="subcategory-tabs"
         >
+        <!-- (click)="selectSubItem(subItem)" -->
           <button
             *ngFor="let subItem of currentSubItems; trackBy: trackBySubItem"
             class="tab-btn"
             [class.active]="(selectedCategory ? selectedSubItem : selectedGroupSubItem) === subItem"
-            (click)="selectSubItem(subItem)"
+            (click)="openSubItem(subItem)"
           >
             <span class="tab-name">{{ subItem }}</span>
             <span class="tab-explore">Explore →</span>
